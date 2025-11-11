@@ -1,0 +1,84 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <view class="result-card card fade-in">
+    <!-- 标题 -->
+    <view class="header">
+      <view class="badge">测试完成</view>
+      <view class="title">你的职业兴趣类型</view>
+      <view class="subtitle">根据霍兰德职业兴趣理论分析</view>
+    </view>
+
+    <!-- 得分分布 -->
+    <view class="score-section">
+      <view class="section-title">六维度得分分布</view>
+      <view class="score-list">
+        <view class="score-item" wx:for="{{scoreList}}" wx:key="type">
+          <view class="score-label">
+            <text class="score-icon">{{item.icon}}</text>
+            <text class="score-name">{{item.name}}</text>
+          </view>
+          <view class="score-bar-bg">
+            <view class="score-bar-fill" style="width: {{item.percentage}}%; background: {{item.color}};">
+              <text class="score-value">{{item.score}}分</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 主要类型 -->
+    <view class="primary-type" style="border-color: {{primaryType.color}}; background: {{primaryType.bgColor}};">
+      <view class="type-header">
+        <text class="type-icon-large">{{primaryType.icon}}</text>
+        <view class="type-info">
+          <view class="type-title">{{primaryType.name}} ({{primaryType.nameEn}})</view>
+          <view class="type-badge" style="background: {{primaryType.badgeBg}}; color: {{primaryType.color}};">
+            主要类型 · 得分 {{primaryType.score}}/10
+          </view>
+        </view>
+      </view>
+      <view class="type-description">{{primaryType.description}}</view>
+      <view class="secondary-types" wx:if="{{secondaryTypes.length > 0}}">
+        <view class="secondary-type" wx:for="{{secondaryTypes}}" wx:key="type" 
+              style="border-color: {{item.color}}; color: {{item.color}};">
+          {{item.icon}} {{item.name}} ({{item.score}}分)
+        </view>
+      </view>
+    </view>
+
+    <!-- 职业建议 -->
+    <view class="career-section">
+      <view class="section-title">
+        <text class="section-icon">💡</text>
+        <text>适合的职业方向</text>
+      </view>
+      <view class="career-grid">
+        <view class="career-tag" wx:for="{{careers}}" wx:key="index">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 性格特点 -->
+    <view class="trait-section">
+      <view class="section-title">
+        <text class="section-icon">✨</text>
+        <text>性格特点分析</text>
+      </view>
+      <view class="trait-list">
+        <view class="trait-item" wx:for="{{traits}}" wx:key="index">
+          <view class="trait-icon" style="background: {{item.bgColor}}; color: {{item.color}};">
+            {{item.icon}}
+          </view>
+          <text class="trait-text">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="restart-btn" bindtap="restart">重新测试</button>
+      <button class="share-btn" bindtap="share">分享结果</button>
+    </view>
+  </view>
+</view>

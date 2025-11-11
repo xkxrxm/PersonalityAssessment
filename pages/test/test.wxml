@@ -1,0 +1,65 @@
+<!--pages/test/test.wxml-->
+<view class="container">
+  <!-- 进度条 -->
+  <view class="progress-card card">
+    <view class="progress-header">
+      <text class="progress-label">测试进度</text>
+      <text class="progress-count">{{currentIndex + 1}} / 60</text>
+    </view>
+    <view class="progress-bar-bg">
+      <view class="progress-bar" style="width: {{progress}}%"></view>
+    </view>
+  </view>
+
+  <!-- 题目卡片 -->
+  <view class="question-card card fade-in">
+    <view class="question-badge">第 {{currentIndex + 1}} 题</view>
+    <view class="question-text">{{currentQuestion.text}}</view>
+
+    <view class="answer-buttons">
+      <button class="answer-btn answer-yes {{answers[currentQuestion.id] === 'yes' ? 'selected' : ''}}" 
+              bindtap="handleAnswer" 
+              data-answer="yes">
+        <text class="answer-icon">✓</text>
+        <text>是</text>
+      </button>
+      <button class="answer-btn answer-no {{answers[currentQuestion.id] === 'no' ? 'selected' : ''}}" 
+              bindtap="handleAnswer" 
+              data-answer="no">
+        <text class="answer-icon">✗</text>
+        <text>否</text>
+      </button>
+    </view>
+
+    <view class="question-footer">
+      <button class="prev-btn" 
+              bindtap="prevQuestion" 
+              disabled="{{currentIndex === 0}}">
+        ← 上一题
+      </button>
+      <text class="answered-count">已完成 {{answeredCount}} 题</text>
+    </view>
+  </view>
+
+  <!-- 图片轮播卡片 -->
+  <view class="carousel-card card">
+    <view class="carousel-title">
+      <text class="carousel-icon">🖼️</text>
+      <text>校园风光</text>
+    </view>
+    <swiper class="carousel-swiper" 
+            indicator-dots="{{true}}" 
+            autoplay="{{true}}" 
+            interval="{{3000}}" 
+            duration="{{500}}"
+            indicator-color="rgba(255, 255, 255, 0.5)"
+            indicator-active-color="#fff">
+      <swiper-item wx:for="{{carouselImages}}" wx:key="index">
+        <image class="carousel-image" src="{{item.url}}" mode="aspectFill"></image>
+        <view class="carousel-caption">
+          <text>{{item.title}}</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+</view>

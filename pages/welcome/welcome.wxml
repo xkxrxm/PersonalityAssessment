@@ -1,0 +1,42 @@
+<!--pages/welcome/welcome.wxml-->
+<view class="container">
+  <view class="card welcome-card fade-in">
+    <!-- 标题区域 -->
+    <view class="header">
+      <view class="badge">职业测评工具</view>
+      <view class="title">职业兴趣测评</view>
+      <view class="subtitle">重庆市巫溪中学高中生涯规划课题组</view>
+    </view>
+
+    <!-- 说明区域 -->
+    <view class="info-box">
+      <view class="info-title">
+        <text class="icon">📋</text>
+        <text>测试说明</text>
+      </view>
+      <view class="info-list">
+        <view class="info-item">
+          <text class="bullet">•</text>
+          <text>本测试共包含 <text class="bold">60道题目</text>，分为6个维度</text>
+        </view>
+        <view class="info-item">
+          <text class="bullet">•</text>
+          <text>每道题目请根据自己的真实想法选择"是"或"否"</text>
+        </view>
+        <view class="info-item">
+          <text class="bullet">•</text>
+          <text>测试时间约 <text class="bold">10-15分钟</text>，请在安静的环境中完成</text>
+        </view>
+        <view class="info-item">
+          <text class="bullet">•</text>
+          <text>答案无对错之分，请根据第一感觉作答</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 开始按钮 -->
+    <button class="start-btn" bindtap="startTest">
+      开始测试 →
+    </button>
+  </view>
+</view>
